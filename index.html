@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bulk Builder</title>
+    <meta name="theme-color" content="#10104f" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Bulk Builder" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="app-icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="app-icon-180.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="planner">
+        <div class="title-row">
+          <div>
+            <p class="eyebrow">Bulk Builder</p>
+            <h1>Calories, meals, and weight gain tracker</h1>
+          </div>
+          <button id="resetDayButton" title="Clear today's food log">Reset day</button>
+        </div>
+
+        <div class="setup-grid">
+          <label>
+            Age
+            <input id="ageInput" type="number" min="10" max="19" value="14" />
+          </label>
+          <label>
+            Weight
+            <input id="weightInput" type="number" min="50" max="350" value="115" />
+          </label>
+          <label>
+            Unit
+            <select id="unitInput">
+              <option value="lb">lb</option>
+              <option value="kg">kg</option>
+            </select>
+          </label>
+          <label>
+            Activity
+            <select id="activityInput">
+              <option value="moderate">Moderate</option>
+              <option value="sedentary">Light</option>
+              <option value="active">Active</option>
+            </select>
+          </label>
+          <label>
+            Bulk pace
+            <select id="paceInput">
+              <option value="250">Steady +250</option>
+              <option value="350">Strong +350</option>
+              <option value="500">High +500</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="goal-band">
+          <div>
+            <span>Daily target</span>
+            <strong id="calorieGoal">2650</strong>
+            <small>calories</small>
+          </div>
+          <div>
+            <span>Protein goal</span>
+            <strong id="proteinGoal">75</strong>
+            <small>grams</small>
+          </div>
+          <div>
+            <span>Today eaten</span>
+            <strong id="todayCalories">0</strong>
+            <small id="calorieLeft">2650 left</small>
+          </div>
+        </div>
+
+        <div class="chart-area">
+          <div class="macro-panel">
+            <div class="section-heading">
+              <p class="eyebrow">Macro Split</p>
+              <span id="macroSummary">0% of target</span>
+            </div>
+            <canvas id="macroChart" width="260" height="260"></canvas>
+          </div>
+          <div class="progress-panel">
+            <div class="section-heading">
+              <p class="eyebrow">Daily Progress</p>
+              <span id="progressStatus">Start logging</span>
+            </div>
+            <canvas id="barChart" width="520" height="260"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section class="logger">
+        <div class="section-heading">
+          <p class="eyebrow">Food Log</p>
+          <span>Saved on this browser</span>
+        </div>
+
+        <form id="foodForm" class="food-form">
+          <input id="foodName" type="text" placeholder="Food name" required />
+          <input id="foodCalories" type="number" min="0" placeholder="Calories" required />
+          <input id="foodProtein" type="number" min="0" placeholder="Protein g" required />
+          <input id="foodCarbs" type="number" min="0" placeholder="Carbs g" required />
+          <input id="foodFat" type="number" min="0" placeholder="Fat g" required />
+          <button>Add food</button>
+        </form>
+
+        <div class="quick-foods" id="quickFoods"></div>
+        <div class="log-list" id="foodLog"></div>
+      </section>
+
+      <section class="photo-estimator">
+        <div class="section-heading">
+          <p class="eyebrow">Photo Meal Estimate</p>
+          <span>Upload, match, estimate, log</span>
+        </div>
+
+        <div class="photo-grid">
+          <div class="photo-card">
+            <label class="photo-drop" for="mealPhoto">
+              <input id="mealPhoto" type="file" accept="image/*" />
+              <img id="mealPreview" alt="Meal preview" />
+              <span id="photoPrompt">Tap to add a meal picture</span>
+            </label>
+            <p class="photo-note">
+              This estimates from your selected food and portion. A real photo-only macro scan needs an AI nutrition service,
+              so always check the numbers if the meal is mixed or homemade.
+            </p>
+          </div>
+
+          <div class="estimate-card">
+            <div class="estimate-controls">
+              <label>
+                Closest food
+                <select id="photoFoodSelect"></select>
+              </label>
+              <label>
+                Portion
+                <select id="portionSelect">
+                  <option value="0.5">Small half serving</option>
+                  <option value="1" selected>Regular serving</option>
+                  <option value="1.5">Large serving</option>
+                  <option value="2">Double serving</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="estimate-result">
+              <div>
+                <span>Estimated calories</span>
+                <strong id="photoCalories">0</strong>
+              </div>
+              <div>
+                <span>Protein</span>
+                <strong id="photoProtein">0g</strong>
+              </div>
+              <div>
+                <span>Carbs</span>
+                <strong id="photoCarbs">0g</strong>
+              </div>
+              <div>
+                <span>Fat</span>
+                <strong id="photoFat">0g</strong>
+              </div>
+            </div>
+
+            <button id="addPhotoMealButton">Add estimate to log</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="weight-section">
+        <div class="section-heading">
+          <p class="eyebrow">Weight Trend</p>
+          <span>Slow steady gain is the goal</span>
+        </div>
+        <form id="weightForm" class="weight-form">
+          <input id="weightDate" type="date" required />
+          <input id="weightEntry" type="number" min="50" max="350" step="0.1" placeholder="Weight" required />
+          <button>Add weigh-in</button>
+        </form>
+        <canvas id="weightChart" width="1100" height="260"></canvas>
+      </section>
+
+      <section class="food-guide">
+        <div class="section-heading">
+          <p class="eyebrow">Smart Bulking Foods</p>
+          <span>Dense calories, useful nutrients</span>
+        </div>
+        <div class="food-grid" id="foodGuide"></div>
+      </section>
+
+      <section class="facts">
+        <div>
+          <p class="eyebrow">Safety Notes</p>
+          <h2>Bulk without doing weird internet stuff</h2>
+          <p>
+            You are still growing, so this tracker uses moderate targets. If you are losing weight without trying,
+            cannot gain weight, feel sick, or want a major diet change, talk with a parent, caregiver, doctor, or
+            registered dietitian.
+          </p>
+        </div>
+        <div class="fact-list">
+          <p><strong>Calories:</strong> teen calorie needs vary by age, sex, size, and activity. This app estimates; your body decides.</p>
+          <p><strong>Protein:</strong> for boys 14-18, the RDA is 52 g/day; active lifters may need more, but more is not always better.</p>
+          <p><strong>Activity:</strong> CDC recommends 60 minutes daily for ages 6-17, with muscle and bone strengthening at least 3 days weekly.</p>
+          <p><strong>Food groups:</strong> MyPlate recommends variety across fruits, vegetables, grains, protein foods, and dairy or fortified soy.</p>
+        </div>
+      </section>
+
+      <section class="sources">
+        <p class="eyebrow">Sources</p>
+        <a href="https://www.myplate.gov/life-stages/teens" target="_blank" rel="noreferrer">USDA MyPlate for Teens</a>
+        <a href="https://www.cdc.gov/physical-activity-basics/adding-children-adolescents/what-counts.html" target="_blank" rel="noreferrer">CDC Physical Activity for Children and Teens</a>
+        <a href="https://www.cdc.gov/healthy-weight-growth/about/index.html" target="_blank" rel="noreferrer">CDC Healthy Weight and Growth</a>
+        <a href="https://www.ncbi.nlm.nih.gov/books/NBK395577/table/comb-dyslipid-child.T.estimated_calorie/" target="_blank" rel="noreferrer">Estimated Calorie Requirements Table</a>
+        <a href="https://odphp.health.gov/our-work/nutrition-physical-activity/dietary-guidelines/previous-dietary-guidelines/2015/advisory-report/appendix-e-3/appendix-e-31a4" target="_blank" rel="noreferrer">DRI Protein and Macronutrient Goals</a>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

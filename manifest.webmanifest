@@ -1,0 +1,25 @@
+{
+  "name": "Bulk Builder",
+  "short_name": "Bulk",
+  "description": "A calorie, meal, macro, and weight trend tracker for steady healthy bulking.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090913",
+  "theme_color": "#10104f",
+  "icons": [
+    {
+      "src": "app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "app-icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

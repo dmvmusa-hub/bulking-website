@@ -1,0 +1,503 @@
+:root {
+  color-scheme: dark;
+  --bg: #090913;
+  --surface: rgba(18, 18, 44, 0.9);
+  --surface-2: rgba(31, 35, 74, 0.92);
+  --line: rgba(255, 255, 255, 0.14);
+  --text: #f6f7fb;
+  --muted: #b9c2d6;
+  --dim: #76809a;
+  --green: #5dff9a;
+  --amber: #ffd166;
+  --blue: #6ea8ff;
+  --pink: #ff5ec4;
+  --purple: #9b6dff;
+  --orange: #ff935c;
+  --red: #ff6f8f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at 18% 8%, rgba(255, 94, 196, 0.34), transparent 26%),
+    radial-gradient(circle at 86% 18%, rgba(93, 255, 154, 0.22), transparent 24%),
+    radial-gradient(circle at 45% 85%, rgba(110, 168, 255, 0.24), transparent 30%),
+    linear-gradient(135deg, #090913 0%, #10104f 45%, #061b2d 100%);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  background: linear-gradient(135deg, var(--green), #9cff6e);
+  color: #071009;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+.app {
+  width: min(1220px, calc(100vw - 28px));
+  margin: 0 auto;
+  padding: 24px 0 48px;
+  display: grid;
+  gap: 18px;
+}
+
+.planner,
+.logger,
+.photo-estimator,
+.weight-section,
+.food-guide,
+.facts,
+.sources {
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.34);
+  backdrop-filter: blur(22px);
+}
+
+.title-row,
+.section-heading,
+.goal-band,
+.facts,
+.sources {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--amber);
+  font-size: 0.76rem;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 720px;
+  margin-bottom: 0;
+  font-size: clamp(2rem, 5vw, 4.6rem);
+  line-height: 0.95;
+  text-shadow: 0 14px 44px rgba(255, 94, 196, 0.18);
+}
+
+h2 {
+  margin-bottom: 12px;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.title-row button,
+.food-form button,
+.weight-form button {
+  min-height: 44px;
+  padding: 0 18px;
+}
+
+.setup-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(130px, 1fr));
+  gap: 12px;
+  margin: 28px 0 16px;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: rgba(5, 7, 18, 0.72);
+  color: var(--text);
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--green);
+}
+
+.goal-band {
+  align-items: stretch;
+  margin: 16px 0;
+}
+
+.goal-band > div {
+  flex: 1;
+  min-height: 112px;
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(145deg, rgba(255, 94, 196, 0.08), rgba(93, 255, 154, 0.05)),
+    rgba(5, 7, 18, 0.76);
+}
+
+.goal-band span,
+.goal-band small,
+.section-heading span {
+  color: var(--muted);
+}
+
+.goal-band strong {
+  font-size: clamp(2.1rem, 5vw, 3.7rem);
+  line-height: 1;
+}
+
+.chart-area,
+.photo-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 16px;
+}
+
+.macro-panel,
+.progress-panel,
+.photo-card,
+.estimate-card,
+.quick-food,
+.guide-item,
+.log-item,
+.weight-form {
+  border: 1px solid var(--line);
+  background: rgba(5, 7, 18, 0.76);
+}
+
+.macro-panel,
+.progress-panel {
+  min-height: 340px;
+  padding: 20px;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+#macroChart {
+  width: min(260px, 100%);
+  margin: 20px auto 0;
+}
+
+.food-form {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(4, minmax(105px, 0.75fr)) auto;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.quick-foods,
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+.quick-food {
+  min-height: 104px;
+  padding: 14px;
+  text-align: left;
+  color: var(--text);
+  background:
+    linear-gradient(145deg, rgba(110, 168, 255, 0.16), rgba(255, 94, 196, 0.08)),
+    var(--surface-2);
+}
+
+.quick-food:nth-child(2n) {
+  background:
+    linear-gradient(145deg, rgba(93, 255, 154, 0.16), rgba(255, 209, 102, 0.08)),
+    var(--surface-2);
+}
+
+.quick-food:nth-child(3n) {
+  background:
+    linear-gradient(145deg, rgba(255, 147, 92, 0.17), rgba(155, 109, 255, 0.1)),
+    var(--surface-2);
+}
+
+.quick-food strong,
+.guide-item strong,
+.log-item strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.quick-food span,
+.guide-item span,
+.log-item span {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.log-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.log-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+}
+
+.log-item button {
+  width: 38px;
+  height: 38px;
+  background: #2a1216;
+  color: var(--red);
+}
+
+.photo-grid {
+  margin-top: 18px;
+}
+
+.photo-card,
+.estimate-card {
+  padding: 16px;
+}
+
+.photo-drop {
+  position: relative;
+  min-height: 300px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px dashed rgba(255, 255, 255, 0.24);
+  background:
+    linear-gradient(135deg, rgba(255, 94, 196, 0.22), rgba(93, 255, 154, 0.1)),
+    rgba(9, 9, 19, 0.8);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.photo-drop input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.photo-drop img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  object-fit: cover;
+}
+
+.photo-drop.has-image img {
+  display: block;
+}
+
+.photo-drop span {
+  z-index: 1;
+  padding: 12px 16px;
+  background: rgba(5, 7, 18, 0.76);
+  color: var(--text);
+  font-weight: 900;
+}
+
+.photo-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.estimate-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.estimate-result {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.estimate-result > div {
+  min-height: 118px;
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(145deg, rgba(110, 168, 255, 0.13), rgba(255, 209, 102, 0.07)),
+    rgba(8, 10, 24, 0.84);
+}
+
+.estimate-result span {
+  color: var(--muted);
+}
+
+.estimate-result strong {
+  font-size: clamp(1.5rem, 4vw, 2.6rem);
+}
+
+.estimate-card button {
+  width: 100%;
+  min-height: 50px;
+}
+
+.weight-form {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) minmax(150px, 1fr) auto;
+  gap: 10px;
+  margin: 18px 0;
+  padding: 12px;
+}
+
+.food-grid {
+  margin-top: 18px;
+}
+
+.guide-item {
+  min-height: 145px;
+  padding: 16px;
+  background:
+    linear-gradient(145deg, rgba(155, 109, 255, 0.12), rgba(93, 255, 154, 0.05)),
+    rgba(5, 7, 18, 0.76);
+}
+
+.guide-item em {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--green);
+  font-style: normal;
+  font-weight: 900;
+}
+
+.facts {
+  align-items: flex-start;
+}
+
+.facts > div {
+  flex: 1;
+}
+
+.facts p {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.fact-list {
+  display: grid;
+  gap: 10px;
+}
+
+.fact-list p {
+  margin: 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sources {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+.sources .eyebrow {
+  margin: 0 10px 0 0;
+}
+
+.sources a {
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--green);
+}
+
+.empty {
+  color: var(--dim);
+  padding: 18px 0;
+}
+
+@media (max-width: 900px) {
+  .setup-grid,
+  .chart-area,
+  .photo-grid,
+  .facts {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .goal-band,
+  .title-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .food-form,
+  .weight-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .food-form input:first-child,
+  .food-form button,
+  .weight-form button {
+    grid-column: 1 / -1;
+  }
+
+  .quick-foods,
+  .food-grid,
+  .estimate-result {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .app {
+    width: min(100vw - 18px, 1220px);
+    padding-top: 10px;
+  }
+
+  .food-form,
+  .weight-form,
+  .quick-foods,
+  .food-grid,
+  .estimate-controls,
+  .estimate-result {
+    grid-template-columns: 1fr;
+  }
+}
